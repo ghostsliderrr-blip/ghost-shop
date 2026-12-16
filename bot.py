@@ -8,29 +8,12 @@ CHANNEL = "@ghostshopers"
 
 purchases = {}
 
-def main_menu():
-    return ReplyKeyboardMarkup(
-        [["🛍️ Каталог"], ["📦 Мои покупки", "💬 Поддержка"]],
-        resize_keyboard=True
-    async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    user_id = update.effective_user.id
-    member = await context.bot.get_chat_member(CHANNEL, user_id)
-
-    if member.status in ["member", "administrator", "creator"]:
-        await update.message.reply_text(
-            "👻 Добро пожаловать в Ghost Shop!",
-            reply_markup=main_menu()
-        )
-        await show_catalog(update, context)
-    else:
-        keyboard = [
-            [InlineKeyboardButton("📢 Подписаться на канал", url="https://t.me/ghostshopers")],
-            [InlineKeyboardButton("✅ Я подписался", callback_data="check")]
-        ]
+      ]
         await update.message.reply_text(
             "📢 Подпишитесь на канал, чтобы пользоваться ботом.",
             reply_markup=InlineKeyboardMarkup(keyboard)
         )
+  
 
 
 
